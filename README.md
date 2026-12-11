@@ -10,6 +10,12 @@ In 1981, at age fifteen, James (Freddie) Temple wrote a PILOT editor and interpr
 | [FREDDIE PILOT — amended](freddie/amended/) | Separate corrected 6502 edition, including V4.1 decimal division |
 | [Honey Badger PILOT](honey_badger/) | Modern Python interpreter and desktop editor |
 
+## The original handwritten source
+
+[Browse the 1981 notebook photographs](freddie/original/photos/README.md): 11 editor pages and 18 interpreter sheets, preserved at their original photographic resolution. The [hexadecimal transcription](freddie/original/pages.txt) was recovered from these pages.
+
+<a href="freddie/original/photos/README.md"><img src="freddie/original/photos/IMG_1602.jpeg" width="360" alt="First page of the handwritten FREDDIE PILOT editor"></a>
+
 ## Getting started
 
 From the repository root, run:

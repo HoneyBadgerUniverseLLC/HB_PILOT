@@ -30,4 +30,4 @@ The three editions coexist. The original is an archival record, the amended edit
 
 ## Sources and interpretation
 
-This account is based on James Temple's recollections and the recovered handwritten listings. Dates for the two surviving versions come from their notebook headings. Descriptions of unfinished features and the intended scope of the language are interpretations of the recovered instructions, not claims of fully working 1981 functionality. The original photographs remain in the author's local archive; checksums are retained here.
+This account is based on James Temple's recollections and the recovered handwritten listings. Dates for the two surviving versions come from their notebook headings. Descriptions of unfinished features and the intended scope of the language are interpretations of the recovered instructions, not claims of fully working 1981 functionality. The [29 original FREDDIE PILOT source photographs](../freddie/original/photos/README.md) are preserved in this repository with checksums. Other notebook material remains in the author's local archive.

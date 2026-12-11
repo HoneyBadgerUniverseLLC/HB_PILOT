@@ -15,7 +15,7 @@
 | $1E2F | KIM CR/LF |
 | $1C4F | Monitor return |
 
-The original listing is preserved as hexadecimal source grouped by notebook page and address. Gaps, overlaps and ambiguities are retained. Derived listings are identified as such. The original pictures are held locally rather than silently published.
+The original listing is preserved as hexadecimal source grouped by notebook page and address. Gaps, overlaps and ambiguities are retained. Derived listings are identified as such. The [29 source photographs](../freddie/original/photos/README.md) are preserved unchanged, with individual SHA-256 checksums. Other notebook photographs remain local.
 
 ## Amended edition
 
