@@ -38,3 +38,7 @@ These 29 photographs show the surviving source-code sheets written by James (Fre
 - [Sheet 18](IMG_1630.jpeg)
 
 The [initial hexadecimal transcription](../pages.txt) uses the photograph numbers to identify its source. [SHA256SUMS](SHA256SUMS) verifies the exact image files. Unrelated notebook material is not included.
+
+## License and attribution
+
+Photographs: [CC BY 4.0](../../../LICENSE-CC-BY-4.0). Underlying software: [MIT](../../../LICENSE). Credit James (Freddie) Temple, 1981 handwritten listings, photographed in 2026, and link to this repository. See [NOTICE](../../../NOTICE.md).

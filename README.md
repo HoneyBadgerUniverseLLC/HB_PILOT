@@ -35,3 +35,7 @@ Python 3 and Tkinter are required for the desktop editor. See the [user's guide]
 - [Technical and preservation notes](docs/TECHNICAL.md)
 
 The original transcription is not silently corrected. Later additions are identified separately. The software is a development preview; historical compatibility is tested by command and is not yet exhaustive.
+
+## License
+
+Software, including the recovered 1981 code and new native ports, is [MIT licensed](LICENSE). The original notebook photographs and written documentation are [CC BY 4.0](LICENSE-CC-BY-4.0). See [copyright and attribution](NOTICE.md) for the exact scope. Third-party dependencies retain their own licenses.
