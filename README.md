@@ -1,0 +1,31 @@
+# HB PILOT
+
+A small programming language with a long history.
+
+In 1981, at age fifteen, James (Freddie) Temple wrote a PILOT editor and interpreter for his father's KIM-1. Forty-five years later, the handwritten machine-code listings were recovered and made to run again. Honey Badger PILOT is the modern successor that Super PILOT was intended to become.
+
+| Edition | Contents |
+|---|---|
+| [FREDDIE PILOT — original](freddie/original/) | Recovered 1981 editor V3.0 and interpreter V4.0, with original addresses and bytes |
+| [FREDDIE PILOT — amended](freddie/amended/) | Separate corrected 6502 edition, including V4.1 decimal division |
+| [Honey Badger PILOT](honey_badger/) | Modern Python interpreter and desktop editor |
+
+## Getting started
+
+From the repository root, run:
+
+```sh
+python3 honey_badger/studio.py
+```
+
+Python 3 and Tkinter are required for the desktop editor. See the [user's guide](docs/USER_GUIDE.md) for the 6502 editions, command-line use, and the compatibility modes.
+
+## Documentation
+
+- [Historical account](docs/HISTORY.md)
+- [User's guide](docs/USER_GUIDE.md)
+- [Lessons](docs/LESSONS.md)
+- [Language reference](docs/LANGUAGE.md)
+- [Technical and preservation notes](docs/TECHNICAL.md)
+
+The original transcription is not silently corrected. Later additions are identified separately. The software is a development preview; historical compatibility is tested by command and is not yet exhaustive.
