@@ -1,4 +1,4 @@
-# HB PILOT 1.0.0
+# HB PILOT 1.0.1
 
 A small programming language with a long history.
 
@@ -43,4 +43,6 @@ The original transcription is not silently corrected. Later additions are identi
 
 ## License
 
-Software, including the recovered 1981 code and new native ports, is [MIT licensed](LICENSE). The original notebook photographs and written documentation are [CC BY 4.0](LICENSE-CC-BY-4.0). See [copyright and attribution](NOTICE.md) for the exact scope. Third-party dependencies retain their own licenses.
+Maintained by **Honey Badger Universe LLC**. The GPLv3 transition applies from the 1.0 release cycle; the original v1.0.0 MIT distribution remains available under its original terms. See [NOTICE.md](NOTICE.md).
+
+Software, including the recovered 1981 code and new native ports, is [GPLv3 licensed](LICENSE). The original notebook photographs and written documentation are [CC BY 4.0](LICENSE-CC-BY-4.0). See [copyright and attribution](NOTICE.md) for the exact scope. Third-party dependencies retain their own licenses.

@@ -18,7 +18,7 @@ S: string assignment, e.g. S:NAME=FREDDIE
 X: numeric comparison, e.g. X:N>=10
 E: end, REM: comment
 
-The 1981 subset is deliberately narrow: T, A, J, B, Z, E, with simple forms tested against the recovered emulator. No claim of full historical compatibility; the original conditional logic, numeric and string formatting and arithmetic extensions need further qualification. Modern syntax and behavior are new design choices. Software is MIT licensed; historical photographs and documentation are CC BY 4.0.
+The 1981 subset is deliberately narrow: T, A, J, B, Z, E, with simple forms tested against the recovered emulator. No claim of full historical compatibility; the original conditional logic, numeric and string formatting and arithmetic extensions need further qualification. Modern syntax and behavior are new design choices. Software is GPLv3 licensed; historical photographs and documentation are CC BY 4.0.
 
 Run `python3 -m unittest -v` for tests. The desktop edition is the 1.0 release target.
 

@@ -1,4 +1,6 @@
-# HB PILOT 1.0.0 release scope
+# HB PILOT 1.0.1 release scope
+
+Version 1.0.1 is the LLC/GPLv3 licensing update to 1.0.0. Original MIT grants and CC BY 4.0 archive licensing remain intact. See NOTICE.md.
 
 The desktop interpreter, Studio and command-line runner are the stable
 release targets. Python 3.10+ is required for source execution; Tk is

@@ -27,7 +27,7 @@ The resulting build/ports/pico/pilot.bite is a native launcher application.
 Copy to /apps/ on a test microSD only after reviewing the image.
 
     HB_PILOT="$PWD"
-    (cd "$GIZMO_OS" && sh sdk/build-app.sh "$HB_PILOT/ports/gizmo/pilot.s" pilot 1.0.0)
+    (cd "$GIZMO_OS" && sh sdk/build-app.sh "$HB_PILOT/ports/gizmo/pilot.s" pilot 1.0.1)
 
 Alternatively pass the absolute HB_PILOT source path to build-app.sh.
 The Gizmo SDK creates build/sdk/pilot.gpk and pilot.bin. Export the
@@ -47,4 +47,4 @@ The Pico ARM image was built and packed, not executed on a PicoCalc.
 The freestanding linker may warn about a combined writable/executable
 segment, consistent with the SDK's single app image. No device was flashed.
 
-The ports are MIT licensed. OS SDKs remain external dependencies.
+The ports are GPLv3 licensed. OS SDKs remain external dependencies.
