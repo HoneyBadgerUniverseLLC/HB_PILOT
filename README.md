@@ -7,7 +7,7 @@ In 1981, at age fifteen, James (Freddie) Temple wrote a PILOT editor and interpr
 | Edition | Contents |
 |---|---|
 | [FREDDIE PILOT — original](freddie/original/) | Recovered 1981 editor V3.0 and interpreter V4.0, with original addresses and bytes |
-| [FREDDIE PILOT — amended](freddie/amended/) | Separate corrected 6502 edition, including V4.1 decimal division |
+| [FREDDIE PILOT — amended](freddie/amended/) | Separate corrected 6502 edition, including V4.1 decimal division and V4.2 memory, string and random-number repairs |
 | [Honey Badger PILOT](honey_badger/) | Modern Python interpreter and desktop editor |
 
 ## The original handwritten source

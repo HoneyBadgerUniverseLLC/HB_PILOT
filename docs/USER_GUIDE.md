@@ -31,3 +31,11 @@ Run the demonstration directly with `.venv/bin/python v41.py --run --program res
 ## Compatibility
 
 The 6502 edition is the historical behavioral reference. The Python edition's native syntax is intended to support the same language concepts; its legacy option is currently a partial compatibility mode. Do not assume all machine-level behaviors or raw BCD literal encodings are identical until the cross-engine tests establish that.
+
+### V4.2 repair preview
+
+From freddie/amended run the demonstration with the same virtual environment:
+
+    .venv/bin/python v42.py --run --program restored/v42_demo.pilot
+
+See [V4.2 notes](../freddie/amended/V42.md) for memory requirements and new command syntax.
