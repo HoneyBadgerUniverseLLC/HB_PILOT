@@ -1,4 +1,4 @@
-# Honey Badger PILOT 0.3
+# Honey Badger PILOT 0.4
 
 A small Python programming environment inspired by James Temple's FREDDIE PILOT, written on a KIM-1 in 1981. Separate from the original restoration.
 
@@ -23,3 +23,5 @@ The 1981 subset is deliberately narrow: T, A, J, B, Z, E, with simple forms test
 Run `python3 -m unittest -v` for tests. This is a development preview.
 
 Use python3 cli.py --run program.pilot --mode v42 for the independent V4.2 compatibility engine (no Tkinter or py65 needed). Studio offers modern, 1981 and v42 modes. See docs/COMPATIBILITY.md for qualified behavior.
+
+Studio 0.4 includes breakpoints, cooperative terminal input, a variable inspector, return stack, find/replace, and local recovery. See ../docs/STUDIO.md.

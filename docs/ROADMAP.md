@@ -15,3 +15,5 @@ Reconstructed behavior and modern extensions must be labelled separately.
 Historical behavior is qualified only by explicit tests; the current Python
 legacy mode remains a subset. Hardware timing and expanded RAM requirements
 must be verified separately from emulator results.
+
+Studio 0.4: debugger, inspector, integrated terminal, line numbers, find/replace, examples menu, language reference and recovery implemented. Platform-specific GUI qualification remains separate from headless tests.
