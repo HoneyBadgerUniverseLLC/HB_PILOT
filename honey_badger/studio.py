@@ -1,20 +1,22 @@
 import tkinter as tk
 from tkinter import ttk,filedialog,messagebox,simpledialog
 from pathlib import Path
-from pilot import Machine,PilotError
+from pilot import PilotError
+from freddie import create_machine
 import sys
 
 ROOT=Path(__file__).resolve().parent
 class Studio:
     def __init__(self,root):
         self.root=root; self.path=None; self.machine=None; self.running=False; self.generation=0
-        root.title('Honey Badger PILOT 0.2'); root.geometry('1100x760'); root.minsize(720,500)
+        root.title('Honey Badger PILOT 0.3'); root.geometry('1100x760'); root.minsize(720,500)
         root.option_add('*Font','Helvetica 14')
         bar=ttk.Frame(root,padding=8);bar.pack(fill='x')
         for title,action in [('New',self.new),('Open',self.open),('Save',self.save),('Run',self.run),('Step',self.step),('Stop',self.stop)]:
             ttk.Button(bar,text=title,command=action).pack(side='left',padx=3)
-        self.legacy=tk.BooleanVar()
-        ttk.Checkbutton(bar,text='1981 subset',variable=self.legacy,command=self.stop).pack(side='right')
+        self.mode=tk.StringVar(value='modern')
+        modes=ttk.Combobox(bar,textvariable=self.mode,values=('modern','1981','v42'),state='readonly',width=10)
+        modes.pack(side='right'); modes.bind('<<ComboboxSelected>>',lambda e:self.stop())
         panes=ttk.Panedwindow(root,orient='vertical');panes.pack(fill='both',expand=True,padx=10,pady=4)
         top=ttk.Frame(panes);bottom=ttk.Frame(panes);panes.add(top,weight=3);panes.add(bottom,weight=2)
         ttk.Label(top,text='PILOT source').pack(anchor='w')
@@ -62,7 +64,7 @@ class Studio:
         self.output.configure(state='normal'); self.output.insert('end',str(text)+'\n');self.output.see('end');self.output.configure(state='disabled')
     def prepare(self):
         self.output.configure(state='normal');self.output.delete('1.0','end');self.output.configure(state='disabled')
-        self.machine=Machine(self.editor.get('1.0','end-1c'),self.emit,lambda p:simpledialog.askstring('PILOT input',p,parent=self.root),self.legacy.get())
+        self.machine=create_machine(self.editor.get('1.0','end-1c'),self.emit,lambda p:simpledialog.askstring('PILOT input',p,parent=self.root),mode=self.mode.get())
     def stop(self):
         self.generation+=1;self.running=False;self.machine=None;self.status.set('Stopped');self.editor.tag_remove('current','1.0','end')
     def run(self):
@@ -94,8 +96,8 @@ class Studio:
 
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='--run':
-        try:Machine(Path(sys.argv[2]).read_text(),legacy='--legacy' in sys.argv[3:]).run()
-        except (PilotError,OSError) as e:print(e,file=sys.stderr);sys.exit(1)
+        from cli import main
+        sys.exit(main())
     else:
         root=tk.Tk();app=Studio(root)
         if len(sys.argv)>1:

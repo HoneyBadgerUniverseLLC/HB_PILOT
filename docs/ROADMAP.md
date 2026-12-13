@@ -5,7 +5,7 @@ Reconstructed behavior and modern extensions must be labelled separately.
 
 - 0.2: modern integer expressions, bounded random numbers, string assignment,
   configurable runtime budget, automated regression and archive tests.
-- 0.3: FREDDIE 4.2 separate repair overlay; string storage, comparisons, random generation and separated storage implemented and emulator-tested; editor edge cases, physical hardware and expanded legacy-mode qualification remain.
+- 0.3: FREDDIE 4.2 separate repair overlay; string storage, comparisons, random generation and separated storage implemented and emulator-tested; independent Python V4.2 mode and differential tests implemented; editor edge cases and physical hardware qualification remain.
 - 0.4: Studio breakpoints, variable and call stack inspection, integrated input,
   recovery and accessible editor navigation.
 - 0.5: portable conformance suite and Gizmo/OS, Pico/OS ports; hardware tests.

@@ -39,3 +39,5 @@ From freddie/amended run the demonstration with the same virtual environment:
     .venv/bin/python v42.py --run --program restored/v42_demo.pilot
 
 See [V4.2 notes](../freddie/amended/V42.md) for memory requirements and new command syntax.
+
+Honey Badger PILOT 0.3 offers three modes in Studio. For headless execution use python3 honey_badger/cli.py --run program.pilot --mode v42 (or modern or 1981). The --legacy alias selects the original narrow subset; --seed selects a deterministic V4.2 random seed. See [compatibility notes](COMPATIBILITY.md).
