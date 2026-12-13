@@ -38,3 +38,5 @@ jobs:
           python-version: '3.12'
       - run: mkdir -p build/ports && cc -std=c11 -Wall -Wextra -Werror -DPILOT_HOST ports/pico/pilot.c -o build/ports/pilot-host
       - run: python ports/tests/conformance.py --host build/ports/pilot-host
+      - run: mkdir -p .host-build && c++ -std=c++17 -Wall -Wextra -Werror -Iports/session ports/session/pilot_session_test.cpp -o .host-build/pilot_session_test && .host-build/pilot_session_test
+      - run: c++ -std=c++17 -Wall -Wextra -Werror -Iports/session ports/session/pilot_conformance.cpp -o .host-build/pilot_conformance && python ports/session/pilot_conformance.py
