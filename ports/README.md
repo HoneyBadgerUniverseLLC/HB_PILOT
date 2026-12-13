@@ -26,7 +26,8 @@ Set PICO_OS and GIZMO_OS to absolute paths to the respective SDK checkouts.
 The resulting build/ports/pico/pilot.bite is a native launcher application.
 Copy to /apps/ on a test microSD only after reviewing the image.
 
-    (cd "$GIZMO_OS" && sh sdk/build-app.sh "$OLDPWD/ports/gizmo/pilot.s" pilot 1.0.0)
+    HB_PILOT="$PWD"
+    (cd "$GIZMO_OS" && sh sdk/build-app.sh "$HB_PILOT/ports/gizmo/pilot.s" pilot 1.0.0)
 
 Alternatively pass the absolute HB_PILOT source path to build-app.sh.
 The Gizmo SDK creates build/sdk/pilot.gpk and pilot.bin. Export the
