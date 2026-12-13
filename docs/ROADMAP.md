@@ -19,3 +19,5 @@ must be verified separately from emulator results.
 Studio 0.4: debugger, inspector, integrated terminal, line numbers, find/replace, examples menu, language reference and recovery implemented. Platform-specific GUI qualification remains separate from headless tests.
 
 0.5 native preview: Gizmo 65C02 and Pico ARM builds, shared portable dialect and conformance cases implemented. Physical loaders, broader command coverage and distribution are outstanding.
+
+1.0 scope: stable desktop interpreter and Studio; historical restoration and native ports remain separately qualified previews. Ten tested examples, desktop packaging and a release qualification guide are included. Native filesystem persistence and physical-device tests remain follow-up work.

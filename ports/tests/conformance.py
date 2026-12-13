@@ -22,6 +22,12 @@ CASES = [
     ('numeric input', ['A:#A','T:#A','E:'], ['24'], ['24']),
     ('zero divisor', ['C:A=1/0','E:'], [], ['DIVISION BY ZERO']),
     ('bad return', ['R:'], [], ['[PILOT ERROR]']),
+    ('strings', ['A:$A','A:$Z','T:$A/$Z','E:'], ['HELLO','WORLD'], ['HELLO/WORLD']),
+    ('string bounds', ['A:$A','T:$A','E:'], ['12345678901234567890'], ['12345678901234']),
+    ('string numeric isolation', ['A:$A','A:#A','T:$A/#A','E:'], ['HELLO','24'], ['HELLO/24']),
+    ('random', ['Q:99','T:#Z','Q:99','T:#Z','Q:01','T:#Z','E:'], [], ['64','75','00']),
+    ('answer isolation', ['A:','A:#A','M:YES','Y:T:OK','N:T:NO','E:'], ['YES','24'], ['OK']),
+    ('invalid random', ['Q:00','E:'], [], ['[PILOT ERROR]']),
 ]
 def script(lines,answers,sep):
     return sep.join(lines+['/RUN']+answers+['/QUIT',''])

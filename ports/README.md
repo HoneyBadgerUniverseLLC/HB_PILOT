@@ -1,14 +1,14 @@
-# HB PILOT 0.5 native portability preview
+# HB PILOT 1.0 native portability preview
 
 Gizmo/OS: native 65C02 assembly. Pico/OS: freestanding ARM Thumb C,
 with a host-buildable console adapter. Neither target embeds Python.
 
 Both implement a bounded portable dialect: 24 source lines, 63 characters
 per line, uppercase A-Z numeric variables (00..99), 16 return addresses,
-4096 execution steps, and T/A/M/Y/N/J/U/R/Z/B/C/X/E commands. Arithmetic
+4096 execution steps, and T/A/M/Y/N/J/U/R/Z/B/C/X/Q/E commands. Arithmetic
 accepts one- or two-digit decimal literals and wraps modulo 100; division
 is integer division. This is a subset inspired by FREDDIE V4.2, not
-complete V4.2 compatibility (no strings or Q yet).
+complete V4.2 compatibility. A:$A and T:$A support strings up to 14 characters; Q:nn stores a deterministic random integer from zero to nn minus one in #Z.
 
 At the console enter source one line at a time. /RUN executes, /LIST
 lists, /DROP removes the last line, /NEW clears, /QUIT returns. The Gizmo
@@ -26,7 +26,7 @@ Set PICO_OS and GIZMO_OS to absolute paths to the respective SDK checkouts.
 The resulting build/ports/pico/pilot.bite is a native launcher application.
 Copy to /apps/ on a test microSD only after reviewing the image.
 
-    (cd "$GIZMO_OS" && sh sdk/build-app.sh "$OLDPWD/ports/gizmo/pilot.s" pilot 0.5.0)
+    (cd "$GIZMO_OS" && sh sdk/build-app.sh "$OLDPWD/ports/gizmo/pilot.s" pilot 1.0.0)
 
 Alternatively pass the absolute HB_PILOT source path to build-app.sh.
 The Gizmo SDK creates build/sdk/pilot.gpk and pilot.bin. Export the

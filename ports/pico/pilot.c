@@ -1,4 +1,4 @@
-/* HB PILOT 0.5: bounded portable console dialect, no libc dependency. */
+/* HB PILOT 1.0: bounded portable console dialect, no libc dependency. */
 #include <stdint.h>
 #include <stddef.h>
 
@@ -10,7 +10,8 @@ typedef struct {
     int (*read)(const char *,char *,unsigned);
 } Console;
 static char program[LINES][WIDTH], answer[WIDTH], input[WIDTH];
-static unsigned count, pc, depth, matched, vars[26], returns[DEPTH];
+static unsigned count, pc, depth, matched, vars[26], returns[DEPTH], seed;
+static char strings[26][15];
 static void copy(char *d,const char *s) { while ((*d++=*s++)) {} }
 static int equal(const char *a,const char *b) {
     while (*a && *a==*b) { ++a; ++b; }
@@ -49,8 +50,8 @@ static int match(const char *p) {
     return 0;
 }
 static void execute(Console *c) {
-    pc=depth=matched=0; answer[0]=0;
-    for(unsigned i=0;i<26;++i) vars[i]=0;
+    pc=depth=matched=0; seed=165; answer[0]=0;
+    for(unsigned i=0;i<26;++i) { vars[i]=0; strings[i][0]=0; }
     for(unsigned budget=0;budget<4096;++budget) {
         if(pc>=count) goto end;
         const char *p=program[pc++];
@@ -68,17 +69,25 @@ static void execute(Console *c) {
         case 'T':
             while(*p) {
                 if(*p=='#') { ++p; i=idx(*p); if(i<0) goto bad; ++p; number(c,vars[i]); }
+                else if(*p=='$') { ++p; i=idx(*p); if(i<0) goto bad; ++p; c->out(strings[i]); }
                 else { char s[2]={*p++,0}; c->out(s); }
             }
             c->out("\r\n"); break;
         case 'A':
             i=-1;
-            if(*p) { if(*p!='#' || (i=idx(p[1]))<0 || p[2]) goto bad; }
-            if(c->read("? ",answer,WIDTH)<0) goto end;
+            if(*p) { if((*p!='#' && *p!='$') || (i=idx(p[1]))<0 || p[2]) goto bad; }
+            if(c->read("? ",input,WIDTH)<0) goto end;
+            if(*p=='$') {
+                unsigned j=0; while(j<14 && input[j]) { strings[i][j]=input[j]; ++j; }
+                strings[i][j]=0; break;
+            }
             if(i>=0) {
-                a=digit(answer[0]); if(a<0) goto bad;
-                if(answer[1]) { b=digit(answer[1]); if(b<0 || answer[2]) goto bad; a=a*10+b; }
+                a=digit(input[0]); if(a<0) goto bad;
+                if(input[1]) { b=digit(input[1]); if(b<0 || input[2]) goto bad; a=a*10+b; }
                 vars[i]=(unsigned)a;
+            } else {
+                unsigned j=0; while(j<48 && input[j]) { answer[j]=input[j]; ++j; }
+                answer[j]=0;
             }
             break;
         case 'M': matched=(unsigned)match(p); break;
@@ -115,6 +124,12 @@ static void execute(Console *c) {
             else if(oper=='>') matched=a>b;
             else goto bad;
             break;
+        case 'Q':
+            a=digit(p[0]); if(a<0) goto bad;
+            b=digit(p[1]); if(b<0 || p[2]) goto bad;
+            a=a*10+b; if(!a) goto bad;
+            do { seed=(seed>>1)^((seed&1)?0xb8:0); } while(seed>(unsigned)a);
+            vars[25]=seed-1; break;
         case 'E': goto end;
         default: goto bad;
         }
@@ -127,7 +142,7 @@ end:
 }
 static int editor(Console *c) {
     count=0;
-    c->out("Honey Badger PILOT / PicoOS 0.5\r\nEnter source lines. /RUN /LIST /NEW /DROP /QUIT\r\n");
+    c->out("Honey Badger PILOT / PicoOS 1.0\r\nEnter source lines. /RUN /LIST /NEW /DROP /QUIT\r\n");
     for(;;) {
         int n=c->read("PILOT> ",input,WIDTH);
         if(n<0) return 0;

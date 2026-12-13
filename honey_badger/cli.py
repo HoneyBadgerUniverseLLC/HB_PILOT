@@ -4,9 +4,11 @@ from pathlib import Path
 import sys
 from pilot import PilotError
 from freddie import create_machine
+from version import VERSION
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description='Honey Badger PILOT 0.3')
+    p=argparse.ArgumentParser(description='Honey Badger PILOT '+VERSION)
+    p.add_argument('--version',action='version',version=VERSION)
     p.add_argument('--run',type=Path,required=True)
     modes=p.add_mutually_exclusive_group()
     modes.add_argument('--mode',choices=('modern','1981','v42'),default='modern')

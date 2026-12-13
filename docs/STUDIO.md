@@ -1,4 +1,4 @@
-# Honey Badger PILOT Studio 0.4
+# Honey Badger PILOT Studio 1.0
 
 Launch from the repository root:
 

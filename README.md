@@ -1,4 +1,4 @@
-# HB PILOT
+# HB PILOT 1.0.0
 
 A small programming language with a long history.
 
@@ -37,8 +37,9 @@ Python 3 and Tkinter are required for the desktop editor. See the [user's guide]
 - [Native port preview](ports/README.md)
 - [Technical and preservation notes](docs/TECHNICAL.md)
 - [Development roadmap](docs/ROADMAP.md)
+- [Release scope and qualification](docs/RELEASE.md)
 
-The original transcription is not silently corrected. Later additions are identified separately. The software is a development preview; historical compatibility is tested by command and is not yet exhaustive.
+The original transcription is not silently corrected. Later additions are identified separately. The desktop edition is the 1.0 release target. Native ports are optional previews; historical compatibility is tested by command and is not exhaustive.
 
 ## License
 

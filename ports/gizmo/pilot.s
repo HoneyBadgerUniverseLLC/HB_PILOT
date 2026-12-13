@@ -17,6 +17,7 @@
 1:
 .endm
 .set ptr,0x20
+.set strp,0x22
 _app_start:
     cld
     stz count
@@ -90,6 +91,15 @@ run:
     stz matched
     stz answer
     stz depth
+    lda #165
+    sta seed
+    ldx #0
+    lda #0
+initstr:
+    sta strings,x
+    sta strings+256,x
+    inx
+    bne initstr
     stz budget
     lda #16
     sta budget+1
@@ -156,6 +166,8 @@ dispatch:
     JIF bne,compute
     cmp #'X'
     JIF bne,compare_num
+    cmp #'Q'
+    JIF bne,random_num
     cmp #'E'
     JIF bne,finished
     jmp bad
@@ -164,6 +176,8 @@ type:
     beq typed
     cmp #'#'
     beq number
+    cmp #'$'
+    JIF bne,string_out
     tax
     GIZMO_CALL GIZMO_PUTCHAR
     iny
@@ -177,12 +191,34 @@ number:
     jsr print_bcd
     iny
     bra type
+string_out:
+    iny
+    lda (ptr),y
+    jsr var_index
+    JIF bcc,bad
+    iny
+    sty saved_y
+    jsr str_ptr
+    ldy #0
+str_print:
+    lda (strp),y
+    beq str_print_done
+    tax
+    GIZMO_CALL GIZMO_PUTCHAR
+    iny
+    cpy #14
+    bcc str_print
+str_print_done:
+    ldy saved_y
+    jmp type
 typed:
     jsr newline
     jmp execute
 accept:
     lda (ptr),y
-    beq plain
+    JIF bne,plain
+    cmp #'$'
+    JIF bne,string_in
     cmp #'#'
     JIF beq,bad
     iny
@@ -190,13 +226,13 @@ accept:
     jsr var_index
     JIF bcc,bad
     stx target
-    jsr read_answer
+    jsr read_input
     lda length
     cmp #1
     beq one
     cmp #2
     JIF beq,bad
-    lda answer
+    lda input
     jsr digit
     JIF bcc,bad
     asl a
@@ -204,11 +240,11 @@ accept:
     asl a
     asl a
     sta temp
-    lda answer+1
+    lda input+1
     bra lastdigit
 one:
     stz temp
-    lda answer
+    lda input
 lastdigit:
     jsr digit
     JIF bcc,bad
@@ -216,27 +252,69 @@ lastdigit:
     ldx target
     sta vars,x
     jmp execute
-plain:
-    jsr read_answer
+string_in:
+    iny
+    lda (ptr),y
+    jsr var_index
+    JIF bcc,bad
+    stx target
+    jsr read_input
+    ldx target
+    jsr str_ptr
+    ldy #0
+str_copy:
+    lda input,y
+    beq str_done
+    sta (strp),y
+    iny
+    cpy #14
+    bcc str_copy
+str_done:
+    lda #0
+    sta (strp),y
     jmp execute
-read_answer:
+; X -> 16-byte slot, separate pointer from source.
+str_ptr:
+    txa
+    and #15
+    asl a
+    asl a
+    asl a
+    asl a
+    sta strp
+    txa
+    lsr a
+    lsr a
+    lsr a
+    lsr a
+    clc
+    adc #>strings
+    sta strp+1
+    rts
+plain:
+    jsr read_input
+    ldy #0
+answercopy:
+    lda input,y
+    beq answerdone
+    sta answer,y
+    iny
+    cpy #48
+    bcc answercopy
+answerdone:
+    lda #0
+    sta answer,y
+    jmp execute
+read_input:
     SAY inputprompt
     jsr readline
     lda cancelled
     ora overflow
-    beq answer_ok
+    beq input_ok
     pla
     pla
     jmp finished
-answer_ok:
-    ldy #0
-answercopy:
-    lda input,y
-    sta answer,y
-    beq answerdone
-    iny
-    bra answercopy
-answerdone:
+input_ok:
     rts
 match:
     stz matched
@@ -414,6 +492,55 @@ store:
     cld
     ldx target
     sta vars,x
+    jmp execute
+random_num:
+    lda (ptr),y
+    jsr digit
+    JIF bcc,bad
+    sta temp
+    asl a
+    asl a
+    clc
+    adc temp
+    asl a
+    sta temp
+    iny
+    lda (ptr),y
+    jsr digit
+    JIF bcc,bad
+    clc
+    adc temp
+    JIF bne,bad
+    sta random_bound
+    iny
+    lda (ptr),y
+    JIF beq,bad
+random_sample:
+    lda seed
+    lsr a
+    bcc random_store
+    eor #0xb8
+random_store:
+    sta seed
+    cmp random_bound
+    bcc random_accept
+    beq random_accept
+    bra random_sample
+random_accept:
+    tax
+    dex
+    lda #0
+    sed
+random_convert:
+    cpx #0
+    beq random_done
+    clc
+    adc #1
+    dex
+    bra random_convert
+random_done:
+    cld
+    sta vars+25
     jmp execute
 compare_num:
     jsr operand
@@ -646,7 +773,7 @@ print_bcd:
     tax
     GIZMO_CALL GIZMO_PUTCHAR
     rts
-banner: .asciz "Honey Badger PILOT / GizmoOS 0.5\r\nEnter source lines. /RUN /LIST /NEW /DROP /QUIT\r\n"
+banner: .asciz "Honey Badger PILOT / GizmoOS 1.0\r\nEnter source lines. /RUN /LIST /NEW /DROP /QUIT\r\n"
 prompt: .asciz "PILOT> "
 inputprompt: .asciz "? "
 fullmsg: .asciz "Program full (24 lines).\r\n"
@@ -656,6 +783,9 @@ errormsg: .asciz "[PILOT ERROR]\r\n"
 longmsg: .asciz "[LINE TOO LONG]\r\n"
 limitmsg: .asciz "[STEP LIMIT]\r\n"
 zeromsg: .asciz "DIVISION BY ZERO\r\n"
+seed: .byte 0
+random_bound: .byte 0
+saved_y: .byte 0
 count: .byte 0
 line_pc: .byte 0
 length: .byte 0
@@ -678,3 +808,4 @@ input: .space 64,0
 answer: .space 64,0
 .balign 256,0
 program: .space 1536,0
+strings: .space 512,0

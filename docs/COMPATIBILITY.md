@@ -1,4 +1,4 @@
-# Language compatibility (HB PILOT 0.3)
+# Language compatibility (HB PILOT 1.0)
 
 The modern Python runtime has three explicit modes. The independent V4.2
 engine does not import py65 or call the historical emulator.

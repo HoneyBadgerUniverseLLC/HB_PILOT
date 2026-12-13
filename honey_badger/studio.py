@@ -6,8 +6,10 @@ from pathlib import Path
 from debugger import Debugger
 from pilot import PilotError
 from recovery import Recovery
+from version import VERSION
 
 ROOT = Path(__file__).resolve().parent
+DOCS = ROOT/'docs' if getattr(sys,'frozen',False) else ROOT.parent/'docs'
 
 
 class Studio:
@@ -20,7 +22,8 @@ class Studio:
         self.breakpoints = set()
         self.recovery = recovery or Recovery()
         self.recovery_job = None
-        root.title('Honey Badger PILOT 0.4')
+        self.tick_job = None
+        root.title('Honey Badger PILOT '+VERSION)
         root.geometry('1100x760')
         root.minsize(760, 520)
         root.option_add('*Font', 'Helvetica 14')
@@ -64,6 +67,9 @@ class Studio:
         scroll = ttk.Scrollbar(body,command=self.editor.yview)
         scroll.pack(side='right',fill='y')
         self.editor.pack(side='left',fill='both',expand=True)
+        horizontal = ttk.Scrollbar(source,orient='horizontal',command=self.editor.xview)
+        horizontal.pack(fill='x')
+        self.editor.configure(xscrollcommand=horizontal.set)
         self.editor.configure(yscrollcommand=lambda a,b:(scroll.set(a,b),self.redraw_gutter()))
         self.editor.tag_configure('keyword',foreground='#215a92')
         self.editor.tag_configure('current',background='#f6e7b9')
@@ -202,6 +208,7 @@ class Studio:
     def on_destroy(self,event):
         if event.widget is self.root:
             self.cancel_recovery()
+            self.cancel_tick()
 
     def write_recovery(self):
         self.cancel_recovery()
@@ -224,7 +231,10 @@ class Studio:
             self.set_source(snap['source'],recovered=True)
             self.status.set('Recovered unsaved copy — Save As to keep it')
         elif snap:
-            self.recovery.clear()
+            try:
+                self.recovery.clear()
+            except OSError as e:
+                self.status.set('Recovery warning: '+str(e))
 
     def dirty(self):
         return self.source()!=self.saved
@@ -260,6 +270,7 @@ class Studio:
 
     def open_example(self,path):
         if self.confirm():
+            self.mode.set('v42' if path.stem.startswith('v42_') else '1981' if path.stem=='1981' else 'modern')
             self.set_source(path.read_text(encoding='utf-8'))
 
     def save(self,save_as=False):
@@ -320,7 +331,7 @@ class Studio:
         window.title('PILOT Language Reference')
         text = tk.Text(window,wrap='word',padx=12,pady=12,width=80,height=30)
         text.pack(fill='both',expand=True)
-        text.insert('1.0',(ROOT.parent/'docs'/'LANGUAGE.md').read_text(encoding='utf-8'))
+        text.insert('1.0',(DOCS/'LANGUAGE.md').read_text(encoding='utf-8'))
         text.configure(state='disabled')
 
     def emit(self,text):
@@ -348,7 +359,13 @@ class Studio:
             self.status.set('Cannot run source')
             return False
 
+    def cancel_tick(self):
+        if self.tick_job is not None:
+            self.root.after_cancel(self.tick_job)
+            self.tick_job = None
+
     def stop(self):
+        self.cancel_tick()
         self.generation += 1
         self.debug = None
         self.input_value.set('')
@@ -369,6 +386,7 @@ class Studio:
     def pause(self):
         if self.debug and self.debug.state=='running':
             self.debug.pause()
+            self.cancel_tick()
             self.generation += 1
             self.refresh()
 
@@ -393,12 +411,13 @@ class Studio:
             self.refresh()
 
     def tick(self,generation):
+        self.tick_job = None
         if generation!=self.generation or not self.debug or self.debug.state!='running':
             return
         self.debug.tick()
         self.refresh()
         if self.debug.state=='running':
-            self.root.after(5,lambda:self.tick(generation))
+            self.tick_job = self.root.after(5,lambda:self.tick(generation))
 
     def refresh(self):
         d = self.debug
@@ -431,7 +450,37 @@ class Studio:
                 self.entry.focus_set()
 
 
+def smoke_test():
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as folder:
+        root = tk.Tk()
+        root.withdraw()
+        app = Studio(root, Recovery(Path(folder)/'recovery.json'), restore=False)
+        try:
+            assert (DOCS/'LANGUAGE.md').is_file()
+            assert len(list((ROOT/'examples').glob('*.pilot'))) == 10
+            app.set_source('T:SHIP READY\nE:')
+            root.update()
+            app.run()
+            assert app.debug.state == 'finished'
+            assert 'SHIP READY' in app.output.get('1.0','end')
+            app.set_source('A:$A\nT:$A\nE:')
+            app.mode.set('v42')
+            root.update()
+            app.run()
+            assert app.debug.state == 'waiting'
+            app.input_value.set('FREDDIE')
+            app.submit()
+            assert app.debug.state == 'finished'
+            assert 'FREDDIE' in app.output.get('1.0','end')
+        finally:
+            root.destroy()
+    return 0
+
+
 if __name__=='__main__':
+    if len(sys.argv)>1 and sys.argv[1]=='--self-test':
+        sys.exit(smoke_test())
     if len(sys.argv)>1 and sys.argv[1]=='--run':
         from cli import main
         sys.exit(main())
