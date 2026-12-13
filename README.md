@@ -33,6 +33,7 @@ Python 3 and Tkinter are required for the desktop editor. See the [user's guide]
 - [Lessons](docs/LESSONS.md)
 - [Language reference](docs/LANGUAGE.md)
 - [Technical and preservation notes](docs/TECHNICAL.md)
+- [Development roadmap](docs/ROADMAP.md)
 
 The original transcription is not silently corrected. Later additions are identified separately. The software is a development preview; historical compatibility is tested by command and is not yet exhaustive.
 

@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent
 class Studio:
     def __init__(self,root):
         self.root=root; self.path=None; self.machine=None; self.running=False; self.generation=0
-        root.title('Honey Badger PILOT 0.1'); root.geometry('1100x760'); root.minsize(720,500)
+        root.title('Honey Badger PILOT 0.2'); root.geometry('1100x760'); root.minsize(720,500)
         root.option_add('*Font','Helvetica 14')
         bar=ttk.Frame(root,padding=8);bar.pack(fill='x')
         for title,action in [('New',self.new),('Open',self.open),('Save',self.save),('Run',self.run),('Step',self.step),('Stop',self.stop)]:

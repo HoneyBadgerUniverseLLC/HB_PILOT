@@ -1,4 +1,4 @@
-# Honey Badger PILOT 0.1
+# Honey Badger PILOT 0.2
 
 A small Python programming environment inspired by James Temple's FREDDIE PILOT, written on a KIM-1 in 1981. Separate from the original restoration.
 
@@ -12,10 +12,12 @@ Y: / N: conditional statements, e.g. Y:T:Correct
 %NAME: label, optionally followed by a statement
 J: jump, U: call, R: return
 Z: zero a variable, B: increment
-C: arithmetic assignment, e.g. C:N=N+1
+C: arithmetic assignment, e.g. C:N=(N+1)*2
+Q: bounded random integer, e.g. Q:N=10 (0 through 9)
+S: string assignment, e.g. S:NAME=FREDDIE
 X: numeric comparison, e.g. X:N>=10
 E: end, REM: comment
 
-The 1981 subset is deliberately narrow: T, A, J, B, Z, E, with simple forms tested against the recovered emulator. No claim of full historical compatibility; the original conditional logic, numeric and string formatting and arithmetic extensions need further qualification. Modern syntax and behavior are new design choices. No license or publication selected yet.
+The 1981 subset is deliberately narrow: T, A, J, B, Z, E, with simple forms tested against the recovered emulator. No claim of full historical compatibility; the original conditional logic, numeric and string formatting and arithmetic extensions need further qualification. Modern syntax and behavior are new design choices. Software is MIT licensed; historical photographs and documentation are CC BY 4.0.
 
-Run `python3 -m unittest -v` for tests. This is a local development preview, not a published release.
+Run `python3 -m unittest -v` for tests. This is a development preview.
