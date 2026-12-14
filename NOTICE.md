@@ -1,11 +1,11 @@
 # Copyright and licensing
 
 HB PILOT is maintained by Honey Badger Universe LLC. It originated as
-James (Freddie) Temple's personal project.
+James Temple's personal project.
 
 ## Software — GPL-3.0-only
 
-- Original FREDDIE PILOT editor and interpreter: Copyright (c) 1981 James (Freddie) Temple.
+- Original FREDDIE PILOT editor and interpreter: Copyright (c) 1981 James Temple.
 - Restoration, amendments, Honey Badger PILOT and original native ports: Copyright (c) 2026 James Temple.
 
 The software in this repository is distributed under the
@@ -30,7 +30,7 @@ not a change to the licensing of the underlying software.
 
 Suggested attribution:
 
-> FREDDIE PILOT handwritten source listings (1981), by James (Freddie) Temple; photographed in 2026. CC BY 4.0. Source: https://github.com/HoneyBadgerUniverseLLC/HB_PILOT
+> FREDDIE PILOT handwritten source listings (1981), by James Temple; photographed in 2026. CC BY 4.0. Source: https://github.com/HoneyBadgerUniverseLLC/HB_PILOT
 
 When sharing adapted material, indicate changes and link to the applicable
 license.

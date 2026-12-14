@@ -2,7 +2,7 @@
 
 A small programming language with a long history.
 
-In 1981, at age fifteen, James (Freddie) Temple wrote a PILOT editor and interpreter for his father's KIM-1. Forty-five years later, the handwritten machine-code listings were recovered and made to run again. Honey Badger PILOT is the modern successor that Super PILOT was intended to become.
+In 1981, at age fifteen, James Temple wrote a PILOT editor and interpreter for his father's KIM-1. Forty-five years later, the handwritten machine-code listings were recovered and made to run again. Honey Badger PILOT is the modern successor that Super PILOT was intended to become.
 
 | Edition | Contents |
 |---|---|

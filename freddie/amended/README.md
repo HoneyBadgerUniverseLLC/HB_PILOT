@@ -1,5 +1,5 @@
 # FREDDIE PILOT restoration
-Original 6502 editor V3.0 (July 1981) and interpreter V4.0 (August 1981), James (Freddie) Temple.
+Original 6502 editor V3.0 (July 1981) and interpreter V4.0 (August 1981), James Temple.
 
 Run with .venv/bin/python terminal.py for an empty editor, or --program restored/demo.pilot for a preloaded example. Add --run to enter the interpreter directly.
 

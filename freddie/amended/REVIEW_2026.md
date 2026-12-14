@@ -1,6 +1,6 @@
 # FREDDIE PILOT — December 11, 2026 review
 
-Original editor V3.0 and interpreter V4.0 by James (Freddie) Temple, 1981.
+Original editor V3.0 and interpreter V4.0 by James Temple, 1981.
 The archive and initial transcription remain unchanged. terminal.py is the earlier restoration baseline. reviewed_terminal.py applies the separate reviewed_patches.py overlay. The latter is a proposed repair edition, not a claim about the exact original working bytes.
 
 ## Reconstructed intent

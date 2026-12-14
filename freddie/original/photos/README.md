@@ -1,6 +1,6 @@
 # Original handwritten FREDDIE PILOT listings
 
-These 29 photographs show the surviving source-code sheets written by James (Freddie) Temple in 1981. The images are unchanged copies of the photographs used in the restoration.
+These 29 photographs show the surviving source-code sheets written by James Temple in 1981. The images are unchanged copies of the photographs used in the restoration.
 
 ## Editor V3.0 — July 27, 1981
 
@@ -41,4 +41,4 @@ The [initial hexadecimal transcription](../pages.txt) uses the photograph number
 
 ## License and attribution
 
-Photographs: [CC BY 4.0](../../../LICENSE-CC-BY-4.0). Underlying software: [MIT](../../../LICENSE). Credit James (Freddie) Temple, 1981 handwritten listings, photographed in 2026, and link to this repository. See [NOTICE](../../../NOTICE.md).
+Photographs: [CC BY 4.0](../../../LICENSE-CC-BY-4.0). Underlying software: [MIT](../../../LICENSE). Credit James Temple, 1981 handwritten listings, photographed in 2026, and link to this repository. See [NOTICE](../../../NOTICE.md).
