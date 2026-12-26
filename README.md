@@ -1,5 +1,9 @@
 # HB PILOT 1.0.1
 
+<!-- hbu-portfolio-badges -->
+[![Qualification](https://github.com/HoneyBadgerUniverseLLC/HB_PILOT/actions/workflows/qualification.yml/badge.svg?branch=main)](https://github.com/HoneyBadgerUniverseLLC/HB_PILOT/actions/workflows/qualification.yml) [![Release](https://img.shields.io/github/v/release/HoneyBadgerUniverseLLC/HB_PILOT?include_prereleases)](https://github.com/HoneyBadgerUniverseLLC/HB_PILOT/releases) [![License](https://img.shields.io/github/license/HoneyBadgerUniverseLLC/HB_PILOT)](https://github.com/HoneyBadgerUniverseLLC/HB_PILOT/blob/main/LICENSE)
+<!-- /hbu-portfolio-badges -->
+
 [Project Wiki](https://github.com/HoneyBadgerUniverseLLC/HB_PILOT/wiki)
 
 A small programming language with a long history.
